@@ -1,0 +1,1291 @@
+/* ========================================================== */
+/* 0. ZÁKLADNÉ NASTAVENIA, RESET A VARIABILNÉ FARBY */
+/* ========================================================== */
+
+* {
+  /* Nastavenie box-sizing pre intuitívnejší layout */
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  /* Základná typografia */
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  /* Zabránenie horizontálnemu presahu obsahu (dôležité pre animácie) */
+  overflow-x: hidden;
+}
+
+html {
+  /* Plynulé skrolovanie na kotvy */
+  scroll-behavior: smooth;
+}
+
+/* FARBY A TYPOGRAFIA (Variables) */
+:root {
+  --hlavna-farba: #004d99; /* Primárna modrá */
+  --sekundarna-farba: #6c757d; /* Sekundárna sivá */
+  --svetle-pozadie: #d6e2ef; /* Svetlo modro-sivé pozadie */
+  --text-tmavy: #070707; /* Tmavý text */
+  --text-svetli: #fff; /* Svetlý text */
+  --akcent-pozadie: #f1e3d5; /* Akcentované pozadie (pre striedavé sekcie) */
+}
+
+/* ZÁKLADNÁ TYPOGRAFIA A NADPISY */
+.sekundarna-farba {
+  color: var(--sekundarna-farba);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--text-tmavy);
+  margin-bottom: 0.5em;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+p {
+  margin-bottom: 1em;
+}
+
+/* CENTROVANIE A ŠTRUKTÚRA */
+.kontajner {
+  /* Hlavný kontajner pre centrovanie obsahu na stred */
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* VŠEOBECNÉ SEKCIE A POZADIE */
+.sekcia {
+  padding: 60px 0;
+}
+
+.svetle-pozadie {
+  background-color: var(--svetle-pozadie);
+}
+
+/* POMOCNÉ TRIEDY PRE OKRAJE A CENTROVANIE */
+.okraj-hore-2 {
+  margin-top: 15px;
+}
+.okraj-hore-4 {
+  margin-top: 30px;
+  text-align: center;
+  display: block;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+.okraj-hore-5 {
+  margin-top: 50px;
+}
+
+/* ========================================================== */
+/* 1. TLAČIDLÁ, ODKAZY A VŠEOBECNÉ EFEKTY */
+/* ========================================================== */
+
+/* ZÁKLADNÉ TLAČIDLÁ */
+.tlacidlo {
+  display: inline-block;
+  padding: 10px 25px;
+  margin-right: 15px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.tlacidlo-hlavne {
+  /* Primárne, vyplnené tlačidlo */
+  background-color: var(--hlavna-farba);
+  color: var(--text-svetli);
+  border: 2px solid var(--hlavna-farba);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.8);
+}
+
+.tlacidlo-sekundarne {
+  /* Sekundárne, outline tlačidlo */
+  background-color: transparent;
+  color: var(--hlavna-farba);
+  border: 2px solid var(--hlavna-farba);
+  transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out,
+    transform 0.3s ease-in-out;
+}
+
+.tlacidlo-hlavne:hover {
+  background-color: #003366;
+}
+
+.tlacidlo-sekundarne:hover {
+  background-color: #d6e7f5;
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.5);
+}
+
+.tlacidlo-velke {
+  /* Väčšie tlačidlo pre CTA */
+  padding: 15px 35px;
+  font-size: 1.1rem;
+}
+
+/* ODKAZY */
+.odkaz-viac {
+  color: var(--hlavna-farba);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.odkaz-viac:hover {
+  text-decoration: underline;
+}
+
+/* EFEKTY HOVER (ZOOM/SCALE) */
+
+/* ZVÄČŠENIE TEXTU */
+.zvatsit-na-hover {
+  transition: transform 0.3s ease-out;
+  will-change: transform;
+  display: inline-block;
+}
+.zvatsit-na-hover:hover {
+  transform: scale(1.05);
+}
+
+/* ZVÄČŠENIE OBRÁZKA (S OREZANÍM) */
+.obrazok-kontajner {
+  width: 100%;
+  height: 400px;
+  overflow: hidden; /* Dôležité pre orezanie zväčšeného obrázku */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+.obrazok-kontajner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Zaručí, že obrázok pokryje plochu bez deformácie */
+}
+
+.obrazok-zoom {
+  transition: transform 0.5s ease-out;
+  will-change: transform;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease-out;
+  will-change: transform;
+}
+
+.obrazok-kontajner:hover .obrazok-zoom {
+  transform: scale(1.05);
+}
+
+/* JEDNODUCHÝ ZOOM */
+.zoom-jednoducha {
+  display: inline-block;
+  transition: transform 0.5s ease-out;
+  will-change: transform;
+}
+.zoom-jednoducha:hover {
+  transform: scale(1.05);
+}
+
+/* ========================================================== */
+/* 2. HLAVIČKA A NAVIGÁCIA (DESKTOP A MOBILNÉ MENU) */
+/* ========================================================== */
+
+.hlavicka {
+  background-color: var(--text-svetli);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.obsah-hlavicky {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--hlavna-farba);
+  text-decoration: none;
+}
+
+.navigacia a {
+  position: relative;
+  padding: 10px 0;
+  margin: 0 15px;
+  color: var(--text-tmavy);
+  text-decoration: none;
+  margin-left: 25px;
+  font-size: 1rem;
+  transition: color 0.3s;
+}
+
+/* Podčiarknutie pre aktívne/hover odkazy */
+.navigacia a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 3px;
+  bottom: 0;
+  left: 0;
+  /* OPRAVA: Použitie definovanej premennej pre farbu podčiarknutia */
+  background-color: var(--hlavna-farba);
+  transition: width 0.3s ease-in-out;
+}
+
+.navigacia a:hover::after,
+.navigacia a.aktivny::after {
+  width: 100%;
+}
+
+.navigacia a:hover {
+  color: var(--hlavna-farba);
+}
+
+.kontakt-telefon {
+  font-weight: bold;
+  margin-left: 30px;
+  color: var(--hlavna-farba);
+}
+
+.hamburger {
+  display: none; /* Skryté na desktope */
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: var(--hlavna-farba);
+}
+
+/* ========================================================== */
+/* 3. HERO SEKCIE (VŠETKY STRÁNKY - BANNERY) */
+/* ========================================================== */
+
+.hero-sekcia {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  height: 80vh; /* Predvolená výška pre Domov */
+}
+
+/* ŠPECIFICKÉ VÝŠKY PRE PODSTRÁNKY */
+.hero-sekcia.kontakt-hero {
+  height: 40vh;
+}
+.hero-sekcia.hero-onas {
+  height: 35vh;
+}
+
+.hero-obrazok-placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("Obrazky/obrazok1.png") center/cover no-repeat;
+  opacity: 1;
+}
+
+/* Špecifické pozadia pre podstránky */
+.hero-obrazok-placeholder.contact-image-placeholder {
+  background-image: url("Obrazky/obrazok12.jpg");
+}
+.hero-obrazok-placeholder.onas-obrazok-placeholder {
+  background-image: url("Obrazky/obrazok14.JPG");
+}
+.hero-obrazok-placeholder.produkty-image-placeholder {
+  background-image: url("Obrazky/obrazok1.png");
+}
+
+.hero-prekryv {
+  position: relative;
+  z-index: 10;
+  color: var(--text-svetli);
+  text-align: center;
+}
+
+.hero-prekryv h1 {
+  font-size: 4rem;
+  color: var(--text-svetli);
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.hero-prekryv p {
+  font-size: 1.5rem;
+  margin-bottom: 30px;
+  text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+.hero-akcie .tlacidlo {
+  margin-top: 20px;
+  border-color: var(--text-svetli);
+}
+
+.hero-akcie .tlacidlo-sekundarne {
+  color: var(--text-svetli);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* ========================================================== */
+/* 4. SEKCIE DOMOVSKEJ STRÁNKY (INDEX.HTML) */
+/* ========================================================== */
+
+/* O NÁS / KVALITA SEKCIA */
+.kvalita-mriezka {
+  display: grid;
+  grid-template-columns: 1.2fr 1.5fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.kvalita-obrazok-placeholder {
+  height: 300px;
+  background: url("Obrazky/obrazok2.png") center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-weight: bold;
+}
+
+/* ŠTATISTIKY (KĽÚČOVÉ ČÍSLA) */
+.kvalita-statistiky {
+  display: flex;
+  gap: 30px;
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-cislo {
+  /* OPRAVA: Použitie správnej premennej var(--hlavna-farba) */
+  display: block;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--hlavna-farba);
+  line-height: 1;
+}
+
+.stat-item p {
+  margin-top: 5px;
+  font-size: 0.95rem;
+  color: #666;
+}
+
+/* SLUŽBY/PROJEKTY - STRIEDAVÉ BLOKY (DESIGN, INŠTALÁCIA, SERVIS) */
+.blok-projektu {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+.blok-obrazok {
+  width: 50%;
+  height: 400px;
+  object-fit: cover;
+}
+
+.blok-text {
+  width: 50%;
+  padding: 20px;
+}
+
+.blok-projektu.zmenene-poradie {
+  flex-direction: row-reverse;
+}
+
+/* Pozadie pre SLUŽBY/PROJEKTY s akcentom */
+.sluzby,
+.projekty-striedave {
+  background-color: var(--akcent-pozadie);
+  padding: 80px 0;
+  border: 1px solid #ebe2da;
+  border-radius: 0;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  box-shadow: none;
+}
+
+/* PRODUKTY SEKCIA (Na index.html) */
+.produkty-mriezka {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.produkt-polozka {
+  text-align: center;
+}
+
+.produkt-obrazok-placeholder {
+  height: 250px;
+  margin-bottom: 15px;
+  background: url("Obrazky/obrazok3.jpg") center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-weight: bold;
+}
+
+/* PROJEKTY SEKCIA (Na index.html) */
+.projekty-mriezka {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+}
+
+.projekt-polozka img {
+  width: 100%;
+  height: 250px;
+  text-align: center;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  object-fit: cover;
+  overflow: hidden;
+}
+
+.projekt-popis {
+  padding: 10px;
+  font-weight: 600;
+}
+
+/* ========================================================== */
+/* 5. DETAILY SLUŽIEB (SLUZBY.HTML) */
+/* ========================================================== */
+
+/* ŠTÝLOVANIE ÚVODNÉHO BANNERU SLUŽIEB (Ak je špecifický) */
+.hero-sluzby .hero-obrazok-placeholder {
+  min-height: 400px;
+  background-size: cover;
+  background-position: center;
+}
+
+/* ŠTÝLOVANIE VÝHÔD / BENEFITOV */
+.benefity-sluzieb {
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+
+.benefity-mriezka {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.benefit-item {
+  text-align: center;
+  padding: 30px 20px;
+  border: 1px solid #c6d8f7;
+  border-radius: 8px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.benefit-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.benefit-item .ikona {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.benefit-item h3 {
+  /* OPRAVA: Použitie definovanej premennej */
+  color: var(--hlavna-farba);
+  margin-bottom: 15px;
+}
+
+/* KARTY DETAILOV SLUŽIEB */
+#detail-sluzieb .blok-projektu {
+  /* Vlastnosti KARTY: prepis štýlov z .projekty-striedave */
+  flex-direction: row;
+  margin-bottom: 30px;
+  background-color: #dce4f0;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 1);
+  transition: box-shadow 0.3s ease;
+}
+#detail-sluzieb .blok-projektu.zmenene-poradie {
+  /* Toto pravidlo má vyššiu špecifickosť (ID + 2 triedy) */
+  flex-direction: row-reverse;
+}
+
+#detail-sluzieb .blok-projektu:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+#detail-sluzieb .blok-projektu {
+  /* Zabezpečí FLEX usporiadanie */
+  display: flex;
+  flex-direction: row;
+}
+
+#detail-sluzieb .blok-projektu .blok-obrazok {
+  margin-right: 30px;
+  margin-bottom: 0;
+}
+
+#detail-sluzieb .blok-projektu .blok-text {
+  align-self: center;
+}
+
+/* Štýly pre vlastnosti a kroky procesu */
+.krok-popis h4 {
+  color: var(--hlavna-farba);
+  font-size: 1.25rem;
+  margin-top: 0;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #ddd;
+}
+
+.vlastnosti-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 25px;
+}
+
+.vlastnosti-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  color: #444;
+  font-size: 0.95rem;
+  /* Dovoľuje absolútne umiestnenie odrážky (ak je definovaná) */
+  position: relative;
+}
+
+/* Centrálny text vo vnútri CTA sekcie */
+.final-cta {
+  background-color: #f7f7f7;
+  text-align: center;
+}
+
+/* ========================================================== */
+/* 6. PRODUKTY STRÁNKA (PRODUKTY.HTML) */
+/* ========================================================== */
+
+/* Rozloženie detaily 50/50 */
+.produkt-mriezka-detail {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+.produkt-mriezka-detail.zmenene-poradie {
+  flex-direction: row-reverse;
+}
+
+.produkt-mriezka-detail > div {
+  flex: 1 1 50%;
+}
+
+.produkt-detail {
+  padding: 60px 0;
+  background-color: var(--akcent-pozadie);
+  margin-bottom: 20px;
+}
+
+/* Vizuálny rámik pre textový blok */
+.produkt-text-blok {
+  padding: 30px;
+  background-color: var(--text-svetli);
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out,
+    transform 0.3s ease-in-out;
+}
+
+.produkt-text-blok:hover {
+  background-color: #d6e7f5;
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+}
+
+.product-img {
+  width: 100%;
+  max-height: 450px;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+/* Sekcia Výhody Produktov */
+.vyhody-produktov-sekcia {
+  text-align: center;
+  padding: 80px 0;
+  background-color: #f7f7f7;
+}
+
+.vyhody-produktov-sekcia h2 {
+  margin-bottom: 50px;
+}
+
+.vyhody-mriezka-produkt {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.vyhoda-blok-produkt {
+  padding: 30px 15px;
+  background-color: white;
+  border-radius: 8px;
+  text-align: left;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out,
+    transform 0.3s ease-in-out;
+}
+
+.vyhoda-blok-produkt:hover {
+  background-color: #d6e7f5;
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+}
+
+.vyhoda-blok-produkt h3 {
+  color: var(--hlavna-farba);
+  margin-bottom: 10px;
+}
+
+.center-tlacidlo-blok {
+  margin-top: 60px;
+  text-align: center;
+}
+
+/* Wrapper pre obsah produktov */
+.produkty-obsah-wrapper {
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+  padding-top: 40px;
+  padding-bottom: 40px;
+  background-color: rgb(43, 44, 46);
+  box-shadow: 10px 20px 40px rgba(0, 0, 0, 2);
+  border-radius: 10px;
+}
+
+/* MATERIÁLY/FARBY SEKCIA (produkty.html) */
+.mriezka-materialov {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.mriezka-materialov h2 {
+  text-align: left;
+  margin-top: 0;
+  font-size: 2rem;
+  color: var(--text-tmavy);
+}
+
+/* Vzorkovnica Mriežka (Grid pre farby) */
+.vzorkovnica-mriezka {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px 20px;
+  text-align: center;
+}
+
+.vzorka-polozka {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.vzorka-obrazok {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid #ddd;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.vzorka-nazov {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--sekundarna-farba);
+  margin: 0;
+}
+
+/* ========================================================== */
+/* 7. O NÁS STRÁNKA (ONAS.HTML) */
+/* ========================================================== */
+
+.onas-kontent-wrapper {
+  max-width: 1800px;
+  margin: 40px auto;
+  background-color: #f8fcf7;
+  padding: 60px 40px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Sekcia História a Tím */
+.mriezka-historia {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 50px;
+  align-items: start;
+}
+
+.historia-text h2 {
+  color: var(--hlavna-farba);
+  margin-bottom: 15px;
+}
+
+/* Sekcia Filozofia */
+.mriezka-filozofia {
+  display: flex;
+  gap: 40px;
+}
+
+.filozofia-blok {
+  flex: 1;
+}
+
+.filozofia-blok h3 {
+  color: var(--hlavna-farba);
+  border-bottom: 2px solid var(--hlavna-farba);
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+}
+
+.filozofia-blok ul {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 15px;
+}
+
+.filozofia-blok ul li {
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+/* ========================================================== */
+/* 8. KONTAKT STRÁNKA (KONTAKT.HTML) */
+/* ========================================================== */
+
+.kontakt-wrapper {
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 40px;
+  background-color: #f9f9f2;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  border-radius: 12px;
+}
+
+.kontakt-mriezka {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 60px;
+  text-align: left;
+}
+
+.kontakt-formular-oblast h2 {
+  text-align: left;
+}
+
+.formular-skupina {
+  margin-bottom: 20px;
+}
+
+.formular-skupina label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--text-tmavy);
+}
+
+.formular-skupina input[type="text"],
+.formular-skupina input[type="email"],
+.formular-skupina input[type="tel"],
+.formular-skupina textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 1rem;
+  background-color: var(--svetle-pozadie);
+}
+
+.formular-skupina textarea {
+  resize: vertical;
+}
+
+.kontakt-info-oblast h3 {
+  border-bottom: 2px solid var(--hlavna-farba);
+  padding-bottom: 5px;
+  margin-bottom: 20px;
+}
+
+.info-blok {
+  margin-bottom: 20px;
+}
+
+.info-blok h4 {
+  color: var(--hlavna-farba);
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+}
+
+.lokacia-mapa iframe {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* ========================================================== */
+/* 9. PÄTIČKA */
+/* ========================================================== */
+
+.paticka {
+  background-color: var(--text-tmavy);
+  color: var(--text-svetli);
+  padding: 40px 0 10px 0;
+  font-size: 0.9rem;
+}
+
+.paticka h3 {
+  color: var(--text-svetli);
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+.paticka-mriezka {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.paticka-stlpec p {
+  margin-bottom: 8px;
+}
+
+.socialne-odkazy a {
+  color: var(--text-svetli);
+  text-decoration: none;
+  margin-right: 10px;
+}
+
+.autorske-prava {
+  text-align: center;
+  border-top: 1px solid #444;
+  padding-top: 10px;
+}
+
+/* ========================================================== */
+/* 10. FORMULÁRE A SPÄTNÁ VÄZBA (Hlášky z JS) */
+/* ========================================================== */
+
+/* Štýly pre chybové a úspešné hlášky z JS */
+.chybove-hlaska {
+  color: #dc3545;
+  padding-left: 20px;
+  list-style-type: disc;
+  margin-top: 15px;
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  padding: 15px 20px;
+  border-radius: 5px;
+}
+
+.uspesne-hlaska {
+  color: #28a745;
+  font-weight: bold;
+  margin-top: 15px;
+  background-color: #d4edda;
+  border: 1px solid #c3e6cb;
+  padding: 15px;
+  border-radius: 5px;
+}
+
+/* Štýly pre formulár pod FAQ */
+.tmavy-podklad {
+  background-color: #f7f7f7;
+}
+
+.maly-formular {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.maly-formular .formular-skupina {
+  margin-bottom: 15px;
+}
+
+.maly-formular label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.maly-formular input[type="text"],
+.maly-formular input[type="email"],
+.maly-formular textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+.spatna-vazba-mala {
+  margin-top: 15px;
+  text-align: center;
+}
+
+/* ========================================================== */
+/* 11. FAQ ŠTÝLY (AKORDEÓN) */
+/* ========================================================== */
+
+.faq-odpoved {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+  padding: 0 15px;
+}
+
+.faq-odpoved.active {
+  /* Zabezpečí zobrazenie odpovede */
+  max-height: 500px;
+  padding: 15px;
+}
+
+.faq-otazka {
+  cursor: pointer;
+  background-color: var(--svetle-pozadie);
+  padding: 15px;
+  border-radius: 5px;
+  margin-top: 10px;
+  transition: box-shadow 0.3s ease-out, transform 0.3s ease-out;
+  box-shadow: 0 5px 9px rgba(0, 0, 0, 0.05);
+}
+
+.faq-otazka:hover {
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.5);
+  transform: translateY(-3px);
+}
+
+.faq-otazka h4 span {
+  float: right;
+  transition: transform 0.3s;
+}
+
+.faq-item.active .faq-otazka h4 span {
+  /* Zmena '+' na 'X' alebo iný symbol */
+  transform: rotate(45deg);
+}
+/* VYHĽADÁVACIE POLE (Základné štýly) */
+.vyhladavaci-obal {
+  display: flex;
+  align-items: center;
+  margin-left: 25px;
+}
+
+.vyhladavaci-obal input[type="text"] {
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  border-radius: 25px; /* zaoblený roh */
+  font-size: 0.95rem;
+  width: 200px; /* Mierny nárast šírky */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4); /* Jemný tieň */
+  transition: all 0.3s ease-in-out; /* Plynulý prechod */
+  background-color: #f9f9f9; /* Svetlé pozadie */
+}
+
+.vyhladavaci-obal input[type="text"]:focus {
+  border-color: var(--hlavna-farba);
+  outline: none;
+  box-shadow: 3px 3px 3px 3px rgba(0, 77, 153, 0.2);
+  background-color: var(--text-svetli); /* Svetlejšie pozadie pri zameraní */
+  width: 240px; /* Rozšírenie šírky pri zameraní */
+}
+
+/* Skrytie mobilného pola na desktope */
+.vyhladavaci-obal.mobil-viditelny {
+  display: none;
+}
+
+/* Úprava header-akcie pre Flex */
+.header-akcie {
+  display: flex;
+  align-items: center;
+}
+/* ========================================================== */
+/* Scroll To Top Tlačidlo */
+/* ========================================================== */
+.tlacidlo-navrch {
+  /* Vizualizácia */
+  background-color: var(--svetle-pozadie);
+  color: var(--text-tmavy);
+  border: none;
+  border-radius: 50%; /* Okrúhly tvar */
+  width: 40px;
+  height: 40px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 1);
+  transition: opacity 0.3s, background-color 0.3s, transform 0.3s;
+
+  /* Pozícia: pevná dole vpravo */
+  position: fixed;
+  bottom: 30px;
+  right: 10px;
+  z-index: 999; /* Zabezpečí, že je nad všetkým */
+
+  /* Štandardne skryté */
+  display: none;
+  opacity: 0;
+}
+
+.tlacidlo-navrch:hover {
+  background-color: #085cb5;
+  transform: scale(1.1);
+}
+
+/* Trieda, ktorá sa pridá pomocou JavaScriptu pre zobrazenie */
+.tlacidlo-navrch.zobrazit {
+  display: block;
+  opacity: 0.3;
+}
+
+/* ========================================================== */
+/* 12. RESPONZIVITA (MOBIL A MENŠIE OBRAZOVKY) */
+/* ========================================================== */
+
+@media (max-width: 992px) {
+  .kontajner {
+    max-width: 100%;
+    padding: 0 15px;
+  }
+
+  /* Zabezpečí klikateľnosť v menu, aj keď sú obrázky skryté/prekryté */
+  .hero-obrazok-placeholder {
+    pointer-events: none;
+  }
+  .hero-akcie .tlacidlo,
+  .navigacia a {
+    pointer-events: auto;
+  }
+
+  /* NAVIGÁCIA (Hamburger Menu) */
+  .navigacia {
+    display: none; /* MUSÍ BYŤ display: none pre skrytie */
+    flex-direction: column;
+    position: fixed;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 1000;
+    background-color: var(--text-svetli);
+    box-shadow: 0 5px 5px rgba(0, 0, 0, 0.1);
+  }
+  .navigacia.active {
+    display: flex !important; /* OPRAVENÉ: Vynúti zobrazenie */
+  }
+
+  .navigacia a {
+    display: block; /* Zabezpečí, že odkazy sa zobrazia ako bloky pod sebou */
+    margin: 10px 20px;
+    text-align: center;
+    width: auto;
+    position: static;
+    padding: 10px 0;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  /* TYPOGRAFIA HERO */
+  .hero-prekryv h1 {
+    font-size: 3rem;
+  }
+
+  /* ZMENA ROZLOŽENIA NA JEDEN STĹPEC */
+  .kvalita-mriezka,
+  .produkty-mriezka,
+  .paticka-mriezka,
+  .vyhody-mriezka-produkt,
+  .mriezka-materialov,
+  .mriezka-historia,
+  .mriezka-filozofia,
+  .kontakt-mriezka {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+    gap: 30px;
+    text-align: center;
+  }
+
+  /* Úprava štatistík */
+  .kvalita-statistiky {
+    gap: 30px;
+    flex-wrap: wrap; /* Umožní zalomenie */
+    justify-content: center;
+  }
+
+  /* SLUŽBY/PROJEKTY BLOKY */
+  .blok-projektu,
+  .blok-projektu.zmenene-poradie {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .blok-obrazok,
+  .blok-text {
+    width: 100%;
+    padding: 0;
+  }
+
+  /* 1. Reset rodiča bloku (KARTA) */
+  #detail-sluzieb .blok-projektu,
+  #detail-sluzieb .blok-projektu.zmenene-poradie {
+    flex-direction: column !important; /* Vynúti stohovanie */
+    width: 100% !important; /* Vynúti plnú šírku karty */
+
+    /* Vynulovanie VŠETKÝCH horizontálnych okrajov na obale */
+    margin: 0 auto 30px auto !important;
+
+    /* ZAROVNANIE: Vynúti zarovnanie obsahu naľavo */
+    align-items: flex-start !important;
+    text-align: left !important;
+
+    padding: 20px 15px;
+  }
+
+  /* 2. Reset vnútorných blokov (Obrázok a Text) */
+  #detail-sluzieb .blok-projektu .blok-obrazok,
+  #detail-sluzieb .blok-projektu .blok-text {
+    width: 100% !important;
+    flex-basis: 100% !important;
+    flex-shrink: 0 !important;
+
+    /* Vynulovanie VŠETKÝCH okrajov (margin, padding) */
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: left;
+  }
+
+  /* 3. Pridajte len potrebnú vertikálnu medzeru */
+  #detail-sluzieb .blok-projektu .blok-obrazok {
+    margin-bottom: 20px !important;
+  }
+
+  /* 4. EXPLICITNÝ RESET PRE REVERZNÝ BLOK (Maximálna istota) */
+  #detail-sluzieb .blok-projektu.zmenene-poradie .blok-text {
+    /* Absolútne vynulovanie VŠETKÝCH marginov, ktoré mohli zostať z row-reverse */
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* PRODUKTY STRÁNKA */
+  .produkt-mriezka-detail,
+  .produkt-mriezka-detail.zmenene-poradie {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .produkt-mriezka-detail > div {
+    flex: 1 1 100%;
+  }
+
+  .product-img {
+    max-height: 300px;
+    width: 100%;
+  }
+
+  .produkt-text-blok {
+    padding: 20px;
+  }
+
+  .produkt-detail {
+    padding: 30px 0;
+  }
+
+  /* MATERIÁLY RESPONSIVITA */
+  .mriezka-materialov h2 {
+    text-align: center;
+  }
+
+  .vzorkovnica-mriezka {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px 10px;
+    max-width: 450px;
+    margin: 0 auto;
+  }
+
+  .vzorka-obrazok {
+    width: 80px;
+    height: 80px;
+  }
+  /* SKRYTIE DESKTOPOVÉHO VYHĽADÁVANIA NA MOBILE */
+  .vyhladavaci-obal.desktop-viditelny {
+    display: none;
+  }
+
+  /* ZOBRAZENIE MOBILNÉHO VYHĽADÁVANIA V MENU */
+  .vyhladavaci-obal.mobil-viditelny {
+    display: block; /* Zobrazí sa ako blok vnútri .navigacia */
+    margin: 10px 20px 20px; /* Prispôsobenie okraja pod navigačné odkazy */
+    width: auto;
+  }
+
+  .vyhladavaci-obal.mobil-viditelny input[type="text"] {
+    width: 100%; /* Vyplní celú dostupnú šírku */
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-sekcia.kontakt-hero {
+    height: 30vh;
+  }
+  .hero-prekryv h1 {
+    font-size: 3rem;
+  }
+}

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="sk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kontaktujte nás</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header class="hlavicka">
+      <div class="kontajner obsah-hlavicky">
+        <a href="index.html" class="logo">WINDOWS</a>
+
+        <nav class="navigacia">
+          <a href="index.html#home">Domov</a>
+          <a href="onas.html">O nás</a>
+          <a href="sluzby.html">Služby</a>
+          <a href="produkty.html">Produkty</a>
+          <a href="index.html#contact">Kontakt</a>
+        </nav>
+
+        <button class="hamburger" aria-label="Otvoriť menu">☰</button>
+      </div>
+    </header>
+
+    <section class="hero-sekcia kontakt-hero">
+      <div
+        class="hero-obrazok-placeholder contact-image-placeholder zoom-jednoducha"
+      ></div>
+      <div class="hero-prekryv">
+        <div class="kontajner">
+          <h1 class="zvatsit-na-hover">Kontaktujte nás</h1>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt" class="sekcia kontakt-hlavny">
+      <div class="kontajner kontakt-mriezka">
+        <div class="kontakt-wrapper">
+        <div class="kontakt-formular-oblast">
+          <h2 class="zvatsit-na-hover">Vyžiadať si Cenovú Ponuku</h2>
+          <p>
+            Náš tím expertov vám pomôže nájsť perfektné riešenie okien a dverí.
+            Kontaktujte nás a dohodnite si návštevu showroomu alebo získajte
+            bezplatnú cenovú ponuku.
+          </p>
+
+          <form
+            class="kontakt-formular"
+            id="kontakt-formular"
+            action="#"
+            method="POST"
+          >
+            <div class="formular-skupina">
+              <label class="zvatsit-na-hover" for="meno">Meno</label>
+              <input type="text" id="meno" name="meno" required />
+            </div>
+
+            <div class="formular-skupina">
+              <label class="zvatsit-na-hover" for="priezvisko">Priezvisko</label>
+              <input type="text" id="priezvisko" name="priezvisko" required />
+            </div>
+
+            <div class="formular-skupina">
+              <label class="zvatsit-na-hover" for="titul"
+                >Titul (Voliteľné)</label
+              >
+              <input type="text" id="titul" name="titul" />
+            </div>
+
+            <div class="formular-skupina">
+              <label class="zvatsit-na-hover" for="email">E-mail</label>
+              <input type="email" id="email" name="email" required />
+            </div>
+
+            <div class="formular-skupina">
+              <label class="zvatsit-na-hover" for="telefon"
+                >Telefón (Voliteľné)</label
+              >
+              <input type="tel" id="telefon" name="telefon" />
+            </div>
+
+            <div class="formular-skupina">
+              <label class="zvatsit-na-hover" for="sprava"
+                >Správa / Detaily Projektu</label
+              >
+              <textarea id="sprava" name="sprava" rows="5" required></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="tlacidlo tlacidlo-sekundarne okraj-hore-4"
+            >
+              Odoslať požiadavku
+            </button>
+            </div>
+            <div id="spatna-vazba-container"></div>
+          </form>
+        </div>
+        <div class="kontakt-wrapper">
+        <div class="kontakt-info-oblast">
+          <h3 class="zvatsit-na-hover">Všeobecný Kontakt</h3>
+          <div class="info-blok">
+            <h4 class="zvatsit-na-hover">Bytca, ZA</h4>
+            <p>📞 828-866-3788</p>
+          </div>
+          <div class="info-blok">
+            <h4 class="zvatsit-na-hover">Zilina, ZA</h4>
+            <p>📞 857-2397-4747</p>
+          </div>
+          <div class="info-blok">
+            <h4 class="zvatsit-na-hover">E-mail</h4>
+            <p>✉️ info@windows.sk</p>
+          </div>
+
+          <h3 class="zvatsit-na-hover" class="okraj-hore-5">Navštívte nás</h3>
+          <div class="lokacia-mapa">
+            <h4 class="zvatsit-na-hover">Zilina Showroom</h4>
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d6199.574465691661!2d18.737987726406214!3d49.20814775194686!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1scs!2ssk!4v1764765493104!5m2!1scs!2ssk"
+              height="450"
+              style="border: 0"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+
+          <div class="lokacia-mapa">
+            <h4 class="zvatsit-na-hover">Bytca Showroom</h4>
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d14742.954234152008!2d18.574529017132775!3d49.21553054417807!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1scs!2ssk!4v1764765296303!5m2!1scs!2ssk"
+              height="450"
+              style="border: 0"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <footer id="contact" class="paticka">
+      <div class="kontajner paticka-mriezka">
+        <div class="paticka-stlpec kontakt-info">
+          <h3 class="zvatsit-na-hover">Spojte sa s nami</h3>
+          <p>📞 828-866-3788-5555</p>
+          <p>✉️ info@windows.sk</p>
+          <div class="socialne-odkazy">
+            <a href="https://www.facebook.com/peter.putirka.58">Facebook</a> |
+            <a href="https://www.instagram.com/peterputirka">Instagram</a>
+          </div>
+        </div>
+
+        <div class="paticka-stlpec location">
+          <h3 class="zvatsit-na-hover">Bytca, ZA Showroom</h3>
+          <p>📞 828-553-7888-1555</p>
+          <p>📌 Kukučínova 2-12,014 01 Bytča</p>
+          <p>🕒 Po-Pia: 10:00 - 17:00</p>
+        </div>
+
+        <div class="paticka-stlpec location">
+          <h3 class="zvatsit-na-hover">Zilina, ZA Showroom</h3>
+          <p>📞 857-239-9788-215</p>
+          <p>📌 Bytčická 72,010 01 Žilina</p>
+          <p>🕒 Po-Pia: 9:00 - 17:00</p>
+        </div>
+      </div>
+      <div class="kontajner autorske-prava">
+        <p>&copy; 2025 Windows. Všetky práva vyhradené.</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <button id="scrollToTopBtn" class="tlacidlo-navrch">↑</button>
+  </body>
+</html>
